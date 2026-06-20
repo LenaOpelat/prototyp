@@ -1,0 +1,1470 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>КЛЮЧ.СІТІ — прототип сайту агентства нерухомості</title>
+<style>
+
+  :root{
+    --navy: #16233c;
+    --navy-deep: #0e1726;
+    --white: #ffffff;
+    --bg-soft: #f4f6f9;
+    --bg-soft-2: #eef1f6;
+    --gold: #b7903f;
+    --gold-light: #d9b876;
+    --gold-bg: #fbf6ea;
+    --green: #2f8f5b;
+    --green-bg: #e7f5ee;
+    --text-main: #1c2536;
+    --text-muted: #5c6678;
+    --border: #dde2ea;
+    --radius: 14px;
+    --radius-sm: 8px;
+    --shadow: 0 8px 24px rgba(16,30,54,0.08);
+    --shadow-hover: 0 14px 32px rgba(16,30,54,0.14);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Inter','Segoe UI',Arial,sans-serif;
+    color:var(--text-main);
+    background:var(--white);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,h4{
+    font-family:Georgia,'Times New Roman',serif;
+    margin:0;
+    color:var(--navy);
+    font-weight:600;
+  }
+  p{margin:0;}
+  ul{margin:0;padding:0;list-style:none;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  button{font-family:inherit;cursor:pointer;border:none;background:none;}
+  input,select,textarea{font-family:inherit;}
+
+  .container{max-width:1180px;margin:0 auto;padding:0 24px;}
+  section{padding:88px 0;}
+  @media(max-width:768px){section{padding:56px 0;}}
+
+  .section-bg{background:var(--bg-soft);}
+
+  .block-kicker{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    margin-bottom:18px;
+    flex-wrap:wrap;
+  }
+  .block-num{
+    font-family:Georgia,serif;
+    font-size:13px;
+    color:var(--gold);
+    font-weight:700;
+    letter-spacing:0.04em;
+    border:1px solid var(--gold-light);
+    border-radius:100px;
+    padding:4px 12px;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.07em;
+    text-transform:uppercase;
+    color:var(--text-muted);
+    font-weight:600;
+  }
+
+  .section-title{font-size:34px;line-height:1.25;margin-bottom:14px;}
+  @media(max-width:600px){.section-title{font-size:26px;}}
+
+  .section-sub{
+    font-size:16px;
+    color:var(--text-muted);
+    max-width:620px;
+    margin-bottom:36px;
+  }
+
+  /* ===== ПРОТОТИП-ВЕРХ ===== */
+  .proto-topbar{
+    background:var(--navy-deep);
+    color:#cfd6e3;
+    font-size:13px;
+    padding:9px 20px;
+    text-align:center;
+    border-bottom:1px solid rgba(255,255,255,0.08);
+  }
+  .proto-topbar b{color:var(--gold-light);}
+
+  .proto-banner{
+    background:#fff8e9;
+    border-bottom:1px solid var(--gold-light);
+    padding:14px 20px;
+    text-align:center;
+    font-size:13.5px;
+    color:#7a6334;
+    line-height:1.5;
+  }
+  .proto-banner b{color:#5c4a22;}
+
+  /* ===== СЕКЦІЙНА НАВІГАЦІЯ (для погодження) ===== */
+  .proto-jump{
+    background:#fff;
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+    white-space:nowrap;
+  }
+  .proto-jump-inner{
+    display:inline-flex;
+    gap:6px;
+    padding:10px 24px;
+  }
+  .proto-jump a{
+    font-size:12.5px;
+    color:var(--text-muted);
+    padding:6px 12px;
+    border-radius:100px;
+    border:1px solid var(--border);
+    white-space:nowrap;
+    font-weight:500;
+  }
+  .proto-jump a:hover{
+    border-color:var(--gold);
+    color:var(--navy);
+    background:var(--gold-bg);
+  }
+
+  /* ===== ПОЯСНЕННЯ БЛОКУ (для клієнта) ===== */
+  .block-note{
+    display:flex;
+    gap:10px;
+    align-items:flex-start;
+    background:#fbf7ee;
+    border:1px dashed var(--gold-light);
+    border-radius:var(--radius-sm);
+    padding:14px 16px;
+    margin-bottom:36px;
+    font-size:13.5px;
+    color:#7a6334;
+    max-width:760px;
+  }
+  .block-note .bn-icon{
+    flex-shrink:0;
+    width:20px;height:20px;
+    border-radius:50%;
+    background:var(--gold);
+    color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-size:11.5px;font-weight:700;
+    font-family:Georgia,serif;
+  }
+  .block-note b{color:#5c4a22;}
+
+  /* ===== HEADER ===== */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(255,255,255,0.97);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-inner{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:16px 24px;max-width:1180px;margin:0 auto;gap:20px;
+  }
+  .logo{
+    font-family:Georgia,serif;font-size:21px;font-weight:700;
+    color:var(--navy);white-space:nowrap;line-height:1.1;
+  }
+  .logo span{color:var(--gold);}
+  .logo small{
+    display:block;font-family:'Inter',sans-serif;font-size:10px;
+    letter-spacing:0.13em;text-transform:uppercase;
+    color:var(--text-muted);font-weight:500;margin-top:2px;
+  }
+
+  nav.main-nav{display:flex;gap:24px;flex:1;justify-content:center;flex-wrap:wrap;}
+  nav.main-nav a{font-size:14px;color:var(--text-main);font-weight:500;white-space:nowrap;}
+  nav.main-nav a:hover{color:var(--gold);}
+
+  .header-actions{display:flex;align-items:center;gap:16px;}
+  .header-phone{font-size:14px;font-weight:600;color:var(--navy);white-space:nowrap;}
+  .header-phone small{display:block;font-weight:400;font-size:11px;color:var(--text-muted);}
+
+  .burger{
+    display:none;flex-direction:column;gap:4px;padding:8px;
+  }
+  .burger span{width:22px;height:2px;background:var(--navy);display:block;}
+
+  @media(max-width:980px){
+    nav.main-nav{
+      position:absolute;top:100%;left:0;right:0;
+      background:#fff;flex-direction:column;
+      padding:14px 24px;gap:14px;
+      border-bottom:1px solid var(--border);
+      display:none;
+    }
+    nav.main-nav.open{display:flex;}
+    .burger{display:flex;}
+    .header-phone{display:none;}
+  }
+
+  @media(max-width:560px){
+    .header-inner{padding:14px 16px;flex-wrap:wrap;gap:10px;}
+    .logo{font-size:18px;}
+    .header-actions .btn{padding:10px 16px;font-size:13px;}
+  }
+
+  /* ===== BUTTONS ===== */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:13px 26px;border-radius:8px;font-size:14.5px;font-weight:600;
+    white-space:nowrap;transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--navy) !important;color:#fff !important;}
+  .btn-primary:hover{background:var(--navy-deep) !important;transform:translateY(-1px);box-shadow:var(--shadow-hover);}
+  .btn-gold{background:var(--gold) !important;color:#fff !important;}
+  .btn-gold:hover{background:#99772f !important;transform:translateY(-1px);box-shadow:var(--shadow-hover);}
+  .btn-outline{background:transparent !important;color:var(--navy) !important;border:1.5px solid var(--navy) !important;}
+  .btn-outline:hover{background:var(--navy) !important;color:#fff !important;}
+  .btn-outline-light{background:transparent !important;color:#fff !important;border:1.5px solid rgba(255,255,255,0.5) !important;}
+  .btn-outline-light:hover{background:rgba(255,255,255,0.12) !important;border-color:#fff !important;}
+  .btn-block{width:100%;}
+  .btn-sm{padding:10px 18px;font-size:13.5px;}
+
+  .tag{
+    display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:0.03em;
+    text-transform:uppercase;padding:5px 11px;border-radius:100px;
+  }
+  .tag-sale{background:#eef1f6;color:var(--navy);}
+  .tag-rent{background:#e7eef8;color:#2a4a7c;}
+  .tag-new{background:var(--green-bg);color:var(--green);}
+  .tag-deal{background:#fbf1de;color:var(--gold);}
+
+  /* ===== ЗАГЛУШКА ФОТО ===== */
+  .ph{
+    background:repeating-linear-gradient(135deg,#e3e8f0 0px,#e3e8f0 12px,#dde3ed 12px,#dde3ed 24px);
+    display:flex;align-items:center;justify-content:center;
+    color:#7d8699;font-size:12.5px;font-weight:600;text-align:center;
+    border-radius:var(--radius);position:relative;overflow:hidden;
+  }
+  .ph::after{content:"";position:absolute;inset:0;border:1px solid rgba(20,30,50,0.06);border-radius:inherit;}
+  .ph span{background:rgba(255,255,255,0.88);padding:7px 13px;border-radius:6px;max-width:82%;line-height:1.4;}
+
+  /* ===== ДИЗАЙН-СИСТЕМА ===== */
+  .ds-section{background:var(--navy-deep);color:#e7ebf3;}
+  .ds-section .section-sub{color:#a3acc0;}
+  .ds-section .block-num{border-color:rgba(217,184,118,0.5);}
+  .ds-section .section-title{color:#fff;}
+
+  .ds-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;}
+  @media(max-width:860px){.ds-grid{grid-template-columns:1fr;}}
+
+  .ds-card{
+    background:#1b2740;border:1px solid rgba(255,255,255,0.08);
+    border-radius:var(--radius);padding:26px 28px;
+  }
+  .ds-card h4{
+    font-family:'Inter',sans-serif;font-size:12.5px;text-transform:uppercase;
+    letter-spacing:0.07em;color:#94a0ba;margin-bottom:18px;font-weight:700;
+  }
+
+  .swatches{display:flex;flex-wrap:wrap;gap:14px;}
+  .swatch{width:82px;}
+  .swatch-color{height:54px;border-radius:8px;margin-bottom:6px;border:1px solid rgba(255,255,255,0.1);}
+  .swatch-label{font-size:10.5px;color:#8b95ad;line-height:1.4;}
+  .swatch-label b{display:block;color:#e7ebf3;font-size:11.5px;}
+
+  .type-sample{margin-bottom:18px;}
+  .type-sample:last-child{margin-bottom:0;}
+  .type-sample .t-h{font-family:Georgia,serif;font-size:24px;color:#fff;margin-bottom:4px;}
+  .type-sample .t-b{font-size:14px;color:#cfd6e3;}
+  .type-sample .t-meta{font-size:11px;color:#8b95ad;margin-top:5px;}
+
+  .btn-row{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:10px;}
+
+  .ds-list{font-size:13.5px;color:#cfd6e3;line-height:2;}
+  .ds-list li{padding-left:18px;position:relative;}
+  .ds-list li::before{content:"—";position:absolute;left:0;color:var(--gold-light);}
+
+  .ds-tags-row{display:flex;flex-wrap:wrap;gap:8px;}
+  .ds-card .tag{opacity:0.95;}
+
+  .ds-photo-card{display:flex;align-items:center;gap:10px;font-size:13px;color:#cfd6e3;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .ds-photo-card:last-child{border:none;}
+  .ds-photo-dot{width:6px;height:6px;border-radius:50%;background:var(--gold-light);flex-shrink:0;}
+
+  /* ===== HERO ===== */
+  .hero{
+    background:linear-gradient(180deg,#fff 0%,var(--bg-soft) 100%);
+    padding-top:64px;padding-bottom:64px;
+  }
+  .hero-grid{
+    display:grid;grid-template-columns:1.05fr 0.95fr;gap:54px;align-items:center;
+  }
+  @media(max-width:980px){.hero-grid{grid-template-columns:1fr;gap:40px;}}
+
+  .hero h1{font-size:46px;line-height:1.15;margin-bottom:18px;}
+  @media(max-width:600px){.hero h1{font-size:32px;}}
+  .hero-sub{font-size:17px;color:var(--text-muted);max-width:520px;margin-bottom:32px;}
+
+  .mini-form{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:24px;box-shadow:var(--shadow);margin-bottom:38px;
+  }
+  .mini-form-tabs{display:flex;gap:8px;margin-bottom:18px;}
+  .mf-tab{
+    flex:1;text-align:center;padding:10px;border-radius:8px;font-size:13.5px;font-weight:600;
+    background:var(--bg-soft);color:var(--text-muted);
+  }
+  .mf-tab.active{background:var(--navy);color:#fff;}
+  .mini-form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;}
+  @media(max-width:520px){.mini-form-row{grid-template-columns:1fr;}}
+  .mf-field label{
+    display:block;font-size:11.5px;color:var(--text-muted);margin-bottom:6px;
+    text-transform:uppercase;letter-spacing:0.04em;font-weight:600;
+  }
+  .mf-field select,.mf-field input{
+    width:100%;padding:11px 13px;border:1px solid var(--border);border-radius:8px;
+    font-size:14px;color:var(--text-main);background:#fcfcfd;
+  }
+  .mf-field select:focus,.mf-field input:focus{outline:2px solid var(--gold-light);outline-offset:1px;}
+
+  .trust-stats{display:flex;gap:32px;flex-wrap:wrap;}
+  .trust-stat strong{display:block;font-family:Georgia,serif;font-size:26px;color:var(--navy);}
+  .trust-stat span{font-size:12.5px;color:var(--text-muted);}
+
+  .hero-photo{aspect-ratio:4/5;}
+  @media(max-width:980px){.hero-photo{aspect-ratio:16/10;}}
+
+  /* ===== КАТАЛОГ ===== */
+  .filters-bar{
+    display:flex;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--border);
+    border-radius:var(--radius);padding:20px;margin-bottom:36px;box-shadow:var(--shadow);
+  }
+  .filter-field{flex:1;min-width:140px;}
+  .filter-field label{
+    display:block;font-size:11px;color:var(--text-muted);margin-bottom:6px;
+    text-transform:uppercase;letter-spacing:0.04em;font-weight:600;
+  }
+  .filter-field select,.filter-field input{
+    width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;
+    font-size:13.5px;color:var(--text-main);background:#fcfcfd;
+  }
+  .filter-btn-wrap{display:flex;align-items:flex-end;}
+
+  .cards-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  @media(max-width:980px){.cards-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:680px){.cards-grid{grid-template-columns:1fr;}}
+
+  .property-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    overflow:hidden;box-shadow:var(--shadow);transition:transform .15s ease, box-shadow .15s ease;
+    display:flex;flex-direction:column;
+  }
+  .property-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);}
+  .pc-photo{aspect-ratio:4/3;border-radius:0;position:relative;}
+  .pc-status{position:absolute;top:12px;left:12px;}
+  .pc-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+  .pc-price{font-family:Georgia,serif;font-size:21px;color:var(--navy);margin-bottom:4px;}
+  .pc-price small{font-family:'Inter',sans-serif;font-size:12px;color:var(--text-muted);font-weight:500;}
+  .pc-title{font-size:15.5px;font-weight:600;color:var(--text-main);margin-bottom:6px;font-family:'Inter',sans-serif;}
+  .pc-loc{font-size:13px;color:var(--text-muted);margin-bottom:12px;}
+  .pc-specs{
+    display:flex;gap:14px;font-size:12.5px;color:var(--text-muted);
+    border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    padding:10px 0;margin-bottom:12px;flex-wrap:wrap;
+  }
+  .pc-specs b{color:var(--text-main);}
+  .pc-desc{font-size:13px;color:var(--text-muted);margin-bottom:16px;flex:1;line-height:1.55;}
+
+  .catalog-cta{
+    margin-top:40px;background:#fff;border:1px dashed var(--gold-light);
+    border-radius:var(--radius);padding:28px 32px;text-align:center;
+  }
+  .catalog-cta p{font-size:16px;color:var(--text-main);margin-bottom:18px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+  /* ===== ПІДБІР / ПРОЦЕС ===== */
+  .steps-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-bottom:44px;}
+  @media(max-width:860px){.steps-3{grid-template-columns:1fr;}}
+  .step-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:26px;position:relative;
+  }
+  .step-num{
+    font-family:Georgia,serif;font-size:34px;color:var(--gold-light);
+    margin-bottom:10px;font-weight:700;
+  }
+  .step-card h4{font-size:16.5px;margin-bottom:8px;font-family:'Inter',sans-serif;font-weight:700;color:var(--navy);}
+  .step-card p{font-size:13.5px;color:var(--text-muted);line-height:1.6;}
+
+  .included-grid{
+    display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-bottom:36px;
+  }
+  @media(max-width:600px){.included-grid{grid-template-columns:1fr;}}
+  .included-item{
+    display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--border);
+    border-radius:10px;padding:13px 16px;font-size:14px;color:var(--text-main);
+  }
+  .check-dot{
+    width:20px;height:20px;border-radius:50%;background:var(--green-bg);color:var(--green);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;
+  }
+
+  .cta-strip{
+    background:var(--navy);border-radius:var(--radius);padding:32px 36px;
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;color:#fff;
+  }
+  .cta-strip h4{color:#fff;font-size:20px;margin-bottom:6px;}
+  .cta-strip p{color:#aab3c8;font-size:14px;}
+
+  /* ===== ВЛАСНИКАМ ===== */
+  .owners-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  @media(max-width:900px){.owners-grid{grid-template-columns:1fr;gap:32px;}}
+  .owner-photo{aspect-ratio:4/3;}
+  .owner-list{margin-bottom:30px;}
+  .owner-item{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--border);}
+  .owner-item:last-child{border:none;}
+  .owner-num{
+    font-family:Georgia,serif;color:var(--gold);font-weight:700;font-size:15px;
+    flex-shrink:0;width:28px;
+  }
+  .owner-item h4{font-size:15px;margin-bottom:4px;font-family:'Inter',sans-serif;font-weight:700;color:var(--navy);}
+  .owner-item p{font-size:13.5px;color:var(--text-muted);line-height:1.55;}
+
+  /* ===== ПРОЦЕС (timeline) ===== */
+  .timeline{position:relative;}
+  .timeline-line{
+    position:absolute;left:23px;top:8px;bottom:8px;width:2px;background:var(--border);
+  }
+  @media(max-width:680px){.timeline-line{display:none;}}
+  .timeline-item{
+    display:flex;gap:24px;padding-bottom:36px;position:relative;
+  }
+  .timeline-item:last-child{padding-bottom:0;}
+  .tl-num{
+    width:48px;height:48px;border-radius:50%;background:var(--navy);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;
+    font-size:17px;font-weight:700;flex-shrink:0;z-index:1;
+  }
+  .tl-body{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);
+    padding:18px 22px;flex:1;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  }
+  .tl-body h4{font-size:16px;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:700;color:var(--navy);}
+  .tl-body p{font-size:13.5px;color:var(--text-muted);max-width:480px;line-height:1.55;}
+  .tl-time{
+    font-size:12.5px;font-weight:700;color:var(--gold);white-space:nowrap;
+    background:var(--gold-bg);padding:6px 12px;border-radius:100px;height:fit-content;
+  }
+
+  /* ===== ДОВІРА ===== */
+  .trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+  @media(max-width:860px){.trust-grid{grid-template-columns:repeat(2,1fr);}}
+  @media(max-width:560px){.trust-grid{grid-template-columns:1fr;}}
+  .trust-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;
+  }
+  .trust-icon{
+    width:42px;height:42px;border-radius:10px;background:var(--gold-bg);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:18px;margin-bottom:14px;
+    font-family:Georgia,serif;font-weight:700;
+  }
+  .trust-card h4{font-size:15.5px;margin-bottom:6px;font-family:'Inter',sans-serif;font-weight:700;color:var(--navy);}
+  .trust-card p{font-size:13px;color:var(--text-muted);line-height:1.55;}
+
+  /* ===== ВІДГУКИ ===== */
+  .reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  @media(max-width:760px){.reviews-grid{grid-template-columns:1fr;}}
+  .review-card{
+    background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:26px;
+  }
+  .review-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:14px;gap:10px;}
+  .review-stars{color:var(--gold);font-size:14px;letter-spacing:2px;}
+  .review-text{font-size:14.5px;color:var(--text-main);line-height:1.65;margin-bottom:18px;}
+  .review-author{display:flex;align-items:center;gap:12px;}
+  .author-avatar{
+    width:42px;height:42px;border-radius:50%;background:var(--bg-soft-2);color:var(--text-muted);
+    display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0;
+  }
+  .author-name{font-size:13.5px;font-weight:600;color:var(--text-main);}
+  .author-role{font-size:12px;color:var(--text-muted);}
+
+  /* ===== ПРО НАС ===== */
+  .about-grid{display:grid;grid-template-columns:0.9fr 1.1fr;gap:54px;align-items:center;}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr;gap:32px;}}
+  .about-photo{aspect-ratio:4/3;}
+  .about-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:30px;}
+  @media(max-width:560px){.about-stats{grid-template-columns:repeat(2,1fr);}}
+  .about-stat strong{display:block;font-family:Georgia,serif;font-size:26px;color:var(--navy);}
+  .about-stat span{font-size:12px;color:var(--text-muted);}
+  .about-text p{margin-bottom:14px;font-size:15px;color:var(--text-main);line-height:1.7;}
+  .about-text p:last-child{margin-bottom:0;}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:780px;}
+  .faq-item{border-bottom:1px solid var(--border);}
+  .faq-item:first-child{border-top:1px solid var(--border);}
+  .faq-q{
+    width:100%;text-align:left;padding:20px 4px;display:flex;justify-content:space-between;
+    align-items:center;gap:16px;font-size:15.5px;font-weight:600;color:var(--navy);
+    font-family:'Inter',sans-serif;
+  }
+  .faq-q-icon{
+    width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold-light);color:var(--gold);
+    display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;
+    transition:transform .2s ease;font-weight:600;
+  }
+  .faq-item.open .faq-q-icon{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;}
+  .faq-item.open .faq-a{max-height:240px;}
+  .faq-a p{padding:0 4px 20px;font-size:14px;color:var(--text-muted);line-height:1.65;max-width:680px;}
+
+  /* ===== ФІНАЛЬНА ФОРМА ===== */
+  .final-cta{background:var(--navy-deep);color:#fff;}
+  .final-grid{display:grid;grid-template-columns:1fr 1fr;gap:54px;align-items:center;}
+  @media(max-width:900px){.final-grid{grid-template-columns:1fr;gap:34px;}}
+  .final-cta h2{color:#fff;}
+  .final-cta .section-sub{color:#aab3c8;}
+  .final-form{
+    background:#1b2740;border:1px solid rgba(255,255,255,0.08);border-radius:var(--radius);padding:28px;
+  }
+  .final-form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  @media(max-width:480px){.final-form-row{grid-template-columns:1fr;}}
+  .ff-field label{display:block;font-size:11.5px;color:#a3acc0;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.04em;font-weight:600;}
+  .ff-field select,.ff-field input,.ff-field textarea{
+    width:100%;padding:12px 14px;border:1px solid rgba(255,255,255,0.14);border-radius:8px;
+    font-size:14px;color:#fff;background:#13203a;
+  }
+  .ff-field select:focus,.ff-field input:focus,.ff-field textarea:focus{outline:2px solid var(--gold-light);outline-offset:1px;}
+  .ff-field textarea{resize:vertical;min-height:80px;font-family:inherit;}
+  .ff-note{font-size:12.5px;color:#8b95ad;margin-top:14px;line-height:1.5;}
+
+  .final-trust{display:flex;gap:28px;flex-wrap:wrap;margin-top:36px;}
+  .final-trust-item{display:flex;align-items:center;gap:10px;font-size:13.5px;color:#cfd6e3;}
+
+  /* ===== ФУТЕР ===== */
+  footer{background:var(--navy-deep);color:#8b95ad;padding:54px 0 28px;border-top:1px solid rgba(255,255,255,0.06);}
+  .footer-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:32px;margin-bottom:40px;}
+  @media(max-width:860px){.footer-grid{grid-template-columns:1fr 1fr;}}
+  @media(max-width:560px){.footer-grid{grid-template-columns:1fr;}}
+  .footer-logo{font-family:Georgia,serif;font-size:21px;color:#fff;font-weight:700;margin-bottom:12px;}
+  .footer-logo span{color:var(--gold-light);}
+  .footer-col h5{
+    font-size:12.5px;text-transform:uppercase;letter-spacing:0.06em;color:#6b7590;
+    margin-bottom:16px;font-weight:700;
+  }
+  .footer-col p, .footer-col a{
+    display:block;font-size:13.5px;color:#aab3c8;margin-bottom:10px;line-height:1.6;
+  }
+  .footer-col a:hover{color:#fff;}
+  .footer-social{display:flex;gap:10px;margin-top:6px;}
+  .footer-social a{
+    width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,0.14);
+    display:flex;align-items:center;justify-content:center;font-size:12px;color:#cfd6e3;margin:0;
+  }
+  .footer-bottom{
+    border-top:1px solid rgba(255,255,255,0.08);padding-top:22px;
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font-size:12px;color:#6b7590;
+  }
+
+</style>
+</head>
+<body>
+
+<div class="proto-topbar">
+  Прототип сайту КЛЮЧ.СІТІ <b>· v1.0 · червень 2026</b>
+</div>
+<div class="proto-banner">
+  <b>Це прототип сайту для погодження структури.</b>
+  Тексти чорнові, фото — заглушки. Фінальний дизайн, копірайтинг і фотозйомка об'єктів готуються після затвердження цієї структури.
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="header-inner">
+    <a href="#hero" class="logo">КЛЮЧ<span>.</span>СІТІ
+      <small>Агентство нерухомості</small>
+    </a>
+
+    <button class="burger" aria-label="Відкрити меню" onclick="document.querySelector('.main-nav').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="main-nav">
+      <a href="#catalog">Каталог</a>
+      <a href="#selection">Підбір квартири</a>
+      <a href="#owners">Продаж власникам</a>
+      <a href="#process">Як працюємо</a>
+      <a href="#reviews">Відгуки</a>
+      <a href="#about">Про нас</a>
+      <a href="#contacts">Контакти</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="header-phone">
+        +38 (067) 240-15-30
+        <small>Пн–Нд, 9:00–20:00</small>
+      </div>
+      <a href="#contacts" class="btn btn-primary btn-sm">Отримати консультацію</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== ШВИДКА НАВІГАЦІЯ ПО БЛОКАХ (для погодження) ===== -->
+<div class="proto-jump">
+  <div class="proto-jump-inner">
+    <a href="#ds">Дизайн-система</a>
+    <a href="#hero">01 · Hero</a>
+    <a href="#catalog">02 · Каталог</a>
+    <a href="#selection">03 · Підбір</a>
+    <a href="#owners">04 · Власникам</a>
+    <a href="#process">05 · Як працюємо</a>
+    <a href="#trust">06 · Довіра</a>
+    <a href="#reviews">07 · Відгуки</a>
+    <a href="#about">08 · Про нас</a>
+    <a href="#faq">09 · FAQ</a>
+    <a href="#contacts">10 · Заявка</a>
+  </div>
+</div>
+
+<!-- ===== ДИЗАЙН-СИСТЕМА ===== -->
+<section class="ds-section" id="ds">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">ДИЗАЙН-СИСТЕМА</span>
+      <span class="eyebrow">Кольори · Шрифти · Елементи · Фотостиль</span>
+    </div>
+    <h2 class="section-title">Візуальна ідентичність сайту</h2>
+    <p class="section-sub">
+      Орієнтир — преміальність без офіційної сухості: графітово-синій передає надійність агентства, золотий акцент — статус і якість сервісу, зелений маркер відразу показує клієнту вигідні та вільні об'єкти.
+    </p>
+
+    <div class="ds-grid">
+
+      <div class="ds-card">
+        <h4>Палітра кольорів</h4>
+        <div class="swatches">
+          <div class="swatch">
+            <div class="swatch-color" style="background:#16233c;"></div>
+            <div class="swatch-label"><b>Графіт</b>#16233C</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#0e1726;"></div>
+            <div class="swatch-label"><b>Графіт темний</b>#0E1726</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#b7903f;"></div>
+            <div class="swatch-label"><b>Золото</b>#B7903F</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#f4f6f9;border:1px solid rgba(255,255,255,0.15);"></div>
+            <div class="swatch-label"><b>Фон секцій</b>#F4F6F9</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#ffffff;border:1px solid rgba(255,255,255,0.15);"></div>
+            <div class="swatch-label"><b>Білий</b>#FFFFFF</div>
+          </div>
+          <div class="swatch">
+            <div class="swatch-color" style="background:#2f8f5b;"></div>
+            <div class="swatch-label"><b>Зелений / вигідно</b>#2F8F5B</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <h4>Шрифти</h4>
+        <div class="type-sample">
+          <div class="t-h">Заголовки — Display</div>
+          <div class="t-meta">Georgia / Tilda Sans Display · Semibold 600</div>
+        </div>
+        <div class="type-sample">
+          <div class="t-b">Текст — Body: «Підберемо квартиру під ваш бюджет за добу, без зайвих переглядів»</div>
+          <div class="t-meta">Inter · Regular 400 / Medium 500 / SemiBold 600</div>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <h4>Кнопки та статуси</h4>
+        <div class="btn-row">
+          <span class="btn btn-primary btn-sm">Основна дія</span>
+          <span class="btn btn-gold btn-sm">Акцентна дія</span>
+          <span class="btn btn-outline btn-sm" style="color:#fff !important;border-color:rgba(255,255,255,0.5) !important;">Другорядна дія</span>
+        </div>
+        <div class="ds-tags-row">
+          <span class="tag tag-sale">Продаж</span>
+          <span class="tag tag-rent">Оренда</span>
+          <span class="tag tag-new">Новий об'єкт</span>
+          <span class="tag tag-deal">Гарна ціна</span>
+        </div>
+      </div>
+
+      <div class="ds-card">
+        <h4>Стиль карток і фото</h4>
+        <ul class="ds-list">
+          <li>Картки об'єктів — заокруглені кути, м'яка тінь, статус-бейдж зверху ліворуч</li>
+          <li>Фото квартир і ЖК — горизонтальні, природне освітлення, без зайвих фільтрів</li>
+          <li>Фото команди — портретні, на тлі офісу або об'єкта</li>
+          <li>Іконки — лаконічні лінійні, без кольорового шуму</li>
+          <li>Без emoji в інтерфейсі та текстах</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 01 · HERO ===== -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 01</span>
+      <span class="eyebrow">Перший екран</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> формує перше враження і одразу дає відвідувачу інструмент дії — міні-підбір замість простого «Зателефонуйте нам». Цифри довіри знімають сумнів за перші секунди.</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <h1>Знайдемо квартиру для купівлі або оренди — без зайвих дзвінків і ризиків</h1>
+        <p class="hero-sub">
+          Перевірені об'єкти, чисті документи й персональний менеджер на кожному кроці. Скажіть бюджет і район — підбірку отримаєте протягом доби.
+        </p>
+
+        <div class="mini-form">
+          <div class="mini-form-tabs">
+            <div class="mf-tab active">Купити</div>
+            <div class="mf-tab">Орендувати</div>
+          </div>
+          <div class="mini-form-row">
+            <div class="mf-field">
+              <label>Бюджет</label>
+              <select><option>До 30 000 $</option><option>30 000 – 50 000 $</option><option>50 000 – 80 000 $</option><option>Понад 80 000 $</option></select>
+            </div>
+            <div class="mf-field">
+              <label>Район</label>
+              <select><option>Будь-який</option><option>Центр</option><option>Печерськ</option><option>Подільський</option><option>Шевченківський</option></select>
+            </div>
+          </div>
+          <div class="mini-form-row">
+            <div class="mf-field">
+              <label>Кількість кімнат</label>
+              <select><option>1 кімната</option><option>2 кімнати</option><option>3 кімнати</option><option>4+ кімнати</option></select>
+            </div>
+            <div class="mf-field" style="display:flex;align-items:flex-end;">
+              <button class="btn btn-gold btn-block">Підібрати квартиру</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="trust-stats">
+          <div class="trust-stat"><strong>7 років</strong><span>на ринку нерухомості</span></div>
+          <div class="trust-stat"><strong>1200+</strong><span>закритих угод</span></div>
+          <div class="trust-stat"><strong>4.9</strong><span>середній рейтинг клієнтів</span></div>
+          <div class="trust-stat"><strong>24 год</strong><span>на першу добірку варіантів</span></div>
+        </div>
+      </div>
+
+      <div class="ph hero-photo">
+        <span>Фото сучасного ЖК або інтер'єру квартири<br>1200×1500px, природне світло</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 02 · КАТАЛОГ ===== -->
+<section class="section-bg" id="catalog">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 02</span>
+      <span class="eyebrow">Каталог об'єктів</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> дає відчуття реального асортименту й дозволяє клієнту самостійно фільтрувати варіанти. Навіть якщо потрібного об'єкта немає — це підводить до заявки на персональний підбір.</span>
+    </div>
+
+    <h2 class="section-title">Каталог квартир</h2>
+    <p class="section-sub">Актуальні об'єкти в продажу та оренді. Фільтруйте за типом угоди, районом, бюджетом і площею.</p>
+
+    <div class="filters-bar">
+      <div class="filter-field">
+        <label>Тип угоди</label>
+        <select><option>Продаж / Оренда</option><option>Продаж</option><option>Оренда</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Район</label>
+        <select><option>Усі райони</option><option>Центр</option><option>Печерськ</option><option>Поділ</option><option>Шевченківський</option><option>Святошинський</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Кімнат</label>
+        <select><option>Будь-яка кількість</option><option>1</option><option>2</option><option>3</option><option>4+</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Бюджет, $</label>
+        <select><option>Будь-який</option><option>До 30 000</option><option>30 000–60 000</option><option>60 000–100 000</option><option>Понад 100 000</option></select>
+      </div>
+      <div class="filter-field">
+        <label>Площа, м²</label>
+        <select><option>Будь-яка</option><option>До 40</option><option>40–60</option><option>60–90</option><option>Понад 90</option></select>
+      </div>
+      <div class="filter-field filter-btn-wrap">
+        <button class="btn btn-primary btn-block">Показати</button>
+      </div>
+    </div>
+
+    <div class="cards-grid">
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-sale">Продаж</span></span><span>Фото квартири, кухня-вітальня</span></div>
+        <div class="pc-body">
+          <div class="pc-price">58 000 $ <small>· 1 380 $/м²</small></div>
+          <div class="pc-title">2-кімнатна квартира на Печерську</div>
+          <div class="pc-loc">вул. Лєскова, Печерський район</div>
+          <div class="pc-specs"><span><b>2</b> кімнати</span><span><b>58</b> м²</span><span><b>7</b>/16 пов.</span></div>
+          <p class="pc-desc">Світла квартира з ремонтом 2021 року, окрема кухня, засклений балкон, тиха вулиця біля парку.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-rent">Оренда</span></span><span>Фото вітальні з диваном</span></div>
+        <div class="pc-body">
+          <div class="pc-price">14 500 ₴<small> / міс</small></div>
+          <div class="pc-title">1-кімнатна квартира в центрі</div>
+          <div class="pc-loc">вул. Хрещатик, Шевченківський район</div>
+          <div class="pc-specs"><span><b>1</b> кімната</span><span><b>38</b> м²</span><span><b>4</b>/9 пов.</span></div>
+          <p class="pc-desc">Повністю мебльована, нова техніка, 5 хвилин пішки до метро, можна з тваринами.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-new">Новий об'єкт</span></span><span>Фото спальні з панорамним вікном</span></div>
+        <div class="pc-body">
+          <div class="pc-price">81 000 $ <small>· 1 080 $/м²</small></div>
+          <div class="pc-title">3-кімнатна квартира в новобудові</div>
+          <div class="pc-loc">ЖК «Світанок», Подільський район</div>
+          <div class="pc-specs"><span><b>3</b> кімнати</span><span><b>75</b> м²</span><span><b>12</b>/22 пов.</span></div>
+          <p class="pc-desc">Здача 2025 рік, панорамні вікна, підземний паркінг, дитячий майданчик на території.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-deal">Гарна ціна</span></span><span>Фото кухні в скандинавському стилі</span></div>
+        <div class="pc-body">
+          <div class="pc-price">36 500 $ <small>· 970 $/м²</small></div>
+          <div class="pc-title">1-кімнатна квартира зі свіжим ремонтом</div>
+          <div class="pc-loc">вул. Симиренка, Святошинський район</div>
+          <div class="pc-specs"><span><b>1</b> кімната</span><span><b>38</b> м²</span><span><b>3</b>/9 пов.</span></div>
+          <p class="pc-desc">Ремонт під ключ 2023 року, тепла підлога у санвузлі, власник готовий до торгу.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-rent">Оренда</span></span><span>Фото спальні зі шафою-купе</span></div>
+        <div class="pc-body">
+          <div class="pc-price">22 000 ₴<small> / міс</small></div>
+          <div class="pc-title">2-кімнатна квартира біля парку</div>
+          <div class="pc-loc">вул. Дегтярівська, Шевченківський район</div>
+          <div class="pc-specs"><span><b>2</b> кімнати</span><span><b>54</b> м²</span><span><b>6</b>/9 пов.</span></div>
+          <p class="pc-desc">Тиха зелена вулиця, дві окремі кімнати, є гардеробна, паркомісце у дворі.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-sale">Продаж</span></span><span>Фото вітальні з каміном</span></div>
+        <div class="pc-body">
+          <div class="pc-price">125 000 $ <small>· 1 410 $/м²</small></div>
+          <div class="pc-title">4-кімнатна квартира з тераси</div>
+          <div class="pc-loc">пров. Кловський, Печерський район</div>
+          <div class="pc-specs"><span><b>4</b> кімнати</span><span><b>89</b> м²</span><span><b>9</b>/9 пов.</span></div>
+          <p class="pc-desc">Власна тераса 18 м², дизайнерський ремонт, два санвузли, охороняється консьєржем.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-new">Новий об'єкт</span></span><span>Фото дитячої кімнати</span></div>
+        <div class="pc-body">
+          <div class="pc-price">47 000 $ <small>· 1 040 $/м²</small></div>
+          <div class="pc-title">2-кімнатна квартира в новому ЖК</div>
+          <div class="pc-loc">ЖК «Затишний двір», Дарницький район</div>
+          <div class="pc-specs"><span><b>2</b> кімнати</span><span><b>45</b> м²</span><span><b>5</b>/16 пов.</span></div>
+          <p class="pc-desc">Здача 2026 рік, можливе розстрочення від забудовника, благоустроєна територія.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-rent">Оренда</span></span><span>Фото робочого кабінету-кутка</span></div>
+        <div class="pc-body">
+          <div class="pc-price">18 000 ₴<small> / міс</small></div>
+          <div class="pc-title">Студія для одного або пари</div>
+          <div class="pc-loc">вул. Антоновича, Голосіївський район</div>
+          <div class="pc-specs"><span><b>Студія</b></span><span><b>29</b> м²</span><span><b>2</b>/5 пов.</span></div>
+          <p class="pc-desc">Компактна та функціональна, є зона для роботи з дому, поруч кафе й супермаркет.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+      <div class="property-card">
+        <div class="ph pc-photo"><span class="pc-status"><span class="tag tag-deal">Гарна ціна</span></span><span>Фото ванної кімнати</span></div>
+        <div class="pc-body">
+          <div class="pc-price">64 000 $ <small>· 1 010 $/м²</small></div>
+          <div class="pc-title">3-кімнатна квартира з роздільними кімнатами</div>
+          <div class="pc-loc">вул. Уманська, Голосіївський район</div>
+          <div class="pc-specs"><span><b>3</b> кімнати</span><span><b>63</b> м²</span><span><b>4</b>/9 пов.</span></div>
+          <p class="pc-desc">Класичне планування, всі кімнати окремі, теплий під'їзд, біля школи й дитсадка.</p>
+          <a href="#" class="btn btn-outline btn-block btn-sm">Детальніше</a>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="catalog-cta">
+      <p>Не знайшли потрібний варіант? Залиште заявку — підберемо квартиру під ваш бюджет і побажання протягом доби.</p>
+      <a href="#contacts" class="btn btn-gold">Залишити заявку на підбір</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 03 · ПІДБІР ПІД ЗАПИТ ===== -->
+<section id="selection">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 03</span>
+      <span class="eyebrow">Ключовий продаючий блок</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> головний диференціатор агентства — клієнту не потрібно самостійно гортати десятки оголошень. Це знімає головний біль аудиторії і веде до заявки.</span>
+    </div>
+
+    <h2 class="section-title">Скажіть, що шукаєте — решту зробимо ми</h2>
+    <p class="section-sub">Не потрібно переглядати десятки оголошень самостійно. Менеджер уточнює бюджет, район і терміни та формує добірку реальних варіантів, що відповідають саме вашому запиту.</p>
+
+    <div class="steps-3">
+      <div class="step-card">
+        <div class="step-num">01</div>
+        <h4>Залишаєте запит</h4>
+        <p>Вказуєте бюджет, район, кількість кімнат і бажані терміни заселення — або просто кажете «потрібна квартира під сім'ю».</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <h4>Менеджер уточнює деталі</h4>
+        <p>Дзвінок або переписка на 5–10 хвилин: важливі дрібниці, поверх, ремонт, наявність парковки чи балкона.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <h4>Отримуєте добірку варіантів</h4>
+        <p>3–6 релевантних об'єктів з фото, описом і реальною ціною — протягом 24 годин після заявки.</p>
+      </div>
+    </div>
+
+    <h4 style="font-family:'Inter',sans-serif;font-size:14px;text-transform:uppercase;letter-spacing:0.05em;color:var(--text-muted);margin-bottom:18px;">Що входить у послугу підбору</h4>
+    <div class="included-grid">
+      <div class="included-item"><span class="check-dot">✓</span>Уточнення запиту та бюджету</div>
+      <div class="included-item"><span class="check-dot">✓</span>Пошук серед перевірених об'єктів</div>
+      <div class="included-item"><span class="check-dot">✓</span>Перевірка документів власника</div>
+      <div class="included-item"><span class="check-dot">✓</span>Організація переглядів</div>
+      <div class="included-item"><span class="check-dot">✓</span>Супровід на переговорах щодо ціни</div>
+      <div class="included-item"><span class="check-dot">✓</span>Допомога з оформленням угоди</div>
+    </div>
+
+    <div class="cta-strip">
+      <div>
+        <h4>Готові отримати першу добірку?</h4>
+        <p>Безкоштовна консультація менеджера — без зобов'язань.</p>
+      </div>
+      <a href="#contacts" class="btn btn-gold">Замовити підбір</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 04 · ВЛАСНИКАМ ===== -->
+<section class="section-bg" id="owners">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 04</span>
+      <span class="eyebrow">Для власників квартир</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> сайт працює на дві аудиторії одночасно — покупців/орендарів і власників. Цей блок перехоплює власників, які шукають, кому довірити продаж чи здачу квартири.</span>
+    </div>
+
+    <div class="owners-grid">
+      <div class="ph owner-photo">
+        <span>Фото менеджера з власником квартири на переговорах<br>900×680px</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Продаєте або здаєте квартиру?</h2>
+        <p class="section-sub" style="margin-bottom:28px;">Візьмемо на себе оцінку, підготовку оголошення, показ і весь супровід угоди — від першого дзвінка до підписання документів.</p>
+
+        <div class="owner-list">
+          <div class="owner-item">
+            <span class="owner-num">01</span>
+            <div><h4>Оцінимо квартиру</h4><p>Проаналізуємо ринок і запропонуємо реалістичну ціну продажу чи орендну ставку.</p></div>
+          </div>
+          <div class="owner-item">
+            <span class="owner-num">02</span>
+            <div><h4>Підготуємо опис і фото</h4><p>Професійні фото та текст оголошення, який привертає увагу і відсіює нецільові дзвінки.</p></div>
+          </div>
+          <div class="owner-item">
+            <span class="owner-num">03</span>
+            <div><h4>Розмістимо об'єкт</h4><p>Публікація на профільних майданчиках і в базі агентства серед активних покупців та орендарів.</p></div>
+          </div>
+          <div class="owner-item">
+            <span class="owner-num">04</span>
+            <div><h4>Знайдемо покупця або орендаря</h4><p>Організуємо перегляди, відфільтруємо неплатоспроможних і незацікавлених кандидатів.</p></div>
+          </div>
+          <div class="owner-item">
+            <span class="owner-num">05</span>
+            <div><h4>Супроводимо угоду</h4><p>Перевірка документів, договір, передача ключів — до останньої крапки.</p></div>
+          </div>
+        </div>
+
+        <a href="#contacts" class="btn btn-primary">Оцінити мою квартиру</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 05 · ЯК МИ ПРАЦЮЄМО ===== -->
+<section id="process">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 05</span>
+      <span class="eyebrow">Прозорий процес</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> знімає страх невідомості. Клієнт бачить кожен крок угоди і приблизні терміни замість розмитого «ми все зробимо».</span>
+    </div>
+
+    <h2 class="section-title">Від заявки до ключів — кожен крок видно</h2>
+    <p class="section-sub">Без розмитих обіцянок. Кожен етап має конкретний термін, тому ви завжди розумієте, що відбувається.</p>
+
+    <div class="timeline">
+      <div class="timeline-line"></div>
+
+      <div class="timeline-item">
+        <div class="tl-num">1</div>
+        <div class="tl-body">
+          <div><h4>Заявка</h4><p>Залишаєте запит на сайті або телефонуєте — менеджер передзвонює і уточнює деталі.</p></div>
+          <span class="tl-time">10–15 хвилин</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-num">2</div>
+        <div class="tl-body">
+          <div><h4>Консультація</h4><p>Обговорюємо бюджет, район, терміни та формат угоди — купівля, продаж, оренда чи здача.</p></div>
+          <span class="tl-time">До 30 хвилин</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-num">3</div>
+        <div class="tl-body">
+          <div><h4>Підбір або оцінка об'єкта</h4><p>Формуємо добірку варіантів покупцю/орендарю або готуємо оцінку для власника.</p></div>
+          <span class="tl-time">До 24 годин</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-num">4</div>
+        <div class="tl-body">
+          <div><h4>Перегляди</h4><p>Організовуємо перегляди обраних об'єктів у зручний для вас час, супроводжуємо особисто.</p></div>
+          <span class="tl-time">2–5 днів</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-num">5</div>
+        <div class="tl-body">
+          <div><h4>Перевірка документів</h4><p>Юрист перевіряє право власності, відсутність обтяжень і заборгованостей.</p></div>
+          <span class="tl-time">1–3 дні</span>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="tl-num">6</div>
+        <div class="tl-body">
+          <div><h4>Угода та передача ключів</h4><p>Підписання договору, розрахунок і передача ключів. Угоду супроводжуємо до завершення.</p></div>
+          <span class="tl-time">1 день</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 06 · ДОВІРА ===== -->
+<section class="section-bg" id="trust">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 06</span>
+      <span class="eyebrow">Аргументи довіри</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> закриває типові заперечення щодо нерухомості — страх шахрайства, прихованих платежів і відсутності супроводу.</span>
+    </div>
+
+    <h2 class="section-title">Чому нам довіряють</h2>
+    <p class="section-sub">Працюємо так, щоб клієнт почувався впевнено на кожному етапі угоди.</p>
+
+    <div class="trust-grid">
+      <div class="trust-card">
+        <div class="trust-icon">✓</div>
+        <h4>Перевірка документів</h4>
+        <p>Кожен об'єкт проходить юридичну перевірку права власності перед показом клієнту.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⚖</div>
+        <h4>Супровід юриста</h4>
+        <p>Юрист агентства бере участь у підготовці та підписанні договору купівлі-продажу чи оренди.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">◷</div>
+        <h4>Актуальні об'єкти</h4>
+        <p>База оновлюється щодня — ви не витрачаєте час на дзвінки за вже проданими квартирами.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">$</div>
+        <h4>Без прихованих платежів</h4>
+        <p>Вартість послуг агентства озвучуємо одразу — жодних несподіваних доплат у процесі.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">●</div>
+        <h4>Персональний менеджер</h4>
+        <p>Один контакт на весь процес — не доведеться щоразу пояснювати свою ситуацію заново.</p>
+      </div>
+      <div class="trust-card">
+        <div class="trust-icon">⚑</div>
+        <h4>Супровід до завершення</h4>
+        <p>Допомагаємо не лише знайти об'єкт, а й довести угоду до підписання та передачі ключів.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 07 · ВІДГУКИ ===== -->
+<section id="reviews">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 07</span>
+      <span class="eyebrow">Соціальний доказ</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> реальні голоси різних типів клієнтів — покупця, орендаря і двох власників — закривають сумніви тих, хто ще вагається залишити заявку.</span>
+    </div>
+
+    <h2 class="section-title">Відгуки клієнтів</h2>
+    <p class="section-sub">Що кажуть ті, хто вже пройшов шлях від заявки до угоди.</p>
+
+    <div class="reviews-grid">
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="author-avatar">ОМ</div>
+            <div><div class="author-name">Олена М.</div><div class="author-role">купила квартиру на Печерську</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Шукала квартиру три місяці сама — безрезультатно. Менеджер агентства за тиждень знайшов варіант, який повністю підійшов за бюджетом і районом. Документи перевірили, угоду провели спокійно.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="author-avatar">ДК</div>
+            <div><div class="author-name">Дмитро К.</div><div class="author-role">орендує квартиру на Подолі</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Переїжджав у нове місто і боявся нарватись на шахраїв. Тут усі квартири реальні, перегляди організували протягом двох днів, ніяких прихованих платежів не було.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="author-avatar">ІС</div>
+            <div><div class="author-name">Ірина С.</div><div class="author-role">здала квартиру в оренду</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Здавала квартиру вперше і не знала, з чого почати. Допомогли з фото, описом і знайшли орендарів за два тижні. Усі питання вирішували без мого постійного втручання.</p>
+      </div>
+
+      <div class="review-card">
+        <div class="review-top">
+          <div class="review-author">
+            <div class="author-avatar">ВП</div>
+            <div><div class="author-name">Віктор П.</div><div class="author-role">продав квартиру в центрі</div></div>
+          </div>
+          <div class="review-stars">★★★★★</div>
+        </div>
+        <p class="review-text">Оцінили квартиру справедливо, без завищення чи заниження. Покупця знайшли за місяць, юрист перевірив усі документи з мого боку — продаж пройшов без жодних затримок.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 08 · ПРО НАС ===== -->
+<section class="section-bg" id="about">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 08</span>
+      <span class="eyebrow">Про агентство</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> люди довіряють компаніям, за якими бачать команду й історію, а не просто список послуг. Фото команди тут — обов'язковий елемент.</span>
+    </div>
+
+    <div class="about-grid">
+      <div class="ph about-photo">
+        <span>Фото команди агентства в офісі<br>900×680px</span>
+      </div>
+
+      <div>
+        <h2 class="section-title">Хто ми</h2>
+        <div class="about-text">
+          <p>КЛЮЧ.СІТІ — агентство нерухомості, що працює на ринку купівлі, продажу та оренди квартир уже 7 років. За цей час ми супроводили понад 1200 угод — від компактних студій до просторих квартир у новобудовах.</p>
+          <p>Працюємо як із вторинним житлом, так і з об'єктами в нових ЖК, допомагаємо і покупцям з орендарями, і власникам, які хочуть продати чи здати квартиру швидко та без зайвого клопоту.</p>
+          <p>Клієнти обирають нас за прозорість на кожному етапі, перевірку документів перед показом і персонального менеджера, який супроводжує угоду до самого підписання.</p>
+        </div>
+
+        <div class="about-stats">
+          <div class="about-stat"><strong>7 років</strong><span>на ринку</span></div>
+          <div class="about-stat"><strong>1200+</strong><span>угод</span></div>
+          <div class="about-stat"><strong>4.9</strong><span>рейтинг клієнтів</span></div>
+          <div class="about-stat"><strong>14</strong><span>менеджерів у команді</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 09 · FAQ ===== -->
+<section id="faq">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num">БЛОК 09</span>
+      <span class="eyebrow">Часті питання</span>
+    </div>
+
+    <div class="block-note">
+      <span class="bn-icon">i</span>
+      <span><b>Навіщо цей блок:</b> закриває практичні питання про комісію, перевірку та формат роботи — знижує кількість однакових уточнюючих дзвінків менеджерам.</span>
+    </div>
+
+    <h2 class="section-title">Питання, які ставлять найчастіше</h2>
+
+    <div class="faq-list">
+
+      <div class="faq-item open">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Консультація платна?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Ні, первинна консультація і підбір варіантів — безкоштовні. Оплата послуг агентства обговорюється окремо лише на етапі угоди.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Як швидко ви підберете квартиру?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Першу добірку релевантних варіантів формуємо протягом 24 годин після уточнення запиту.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Чи перевіряєте документи на об'єкт?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Так, кожен об'єкт проходить перевірку права власності та відсутності обтяжень перед тим, як потрапляє в добірку клієнту.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Чи працюєте з орендою, чи лише з продажем?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Працюємо з обома напрямками — допомагаємо як купити чи продати квартиру, так і здати або орендувати її.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Яка комісія агентства?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Розмір комісії залежить від типу угоди та озвучується одразу під час консультації — без прихованих доплат у процесі.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Чи можна продати квартиру через ваше агентство?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Так, ми оцінюємо квартиру, готуємо оголошення з фото, шукаємо покупця і супроводжуємо угоду до підписання.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Чи можна залишити заявку без дзвінка?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Так, достатньо заповнити форму на сайті — менеджер зв'яжеться у зручний для вас спосіб, телефоном або в месенджері.</p></div>
+      </div>
+
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+          Чи показуєте лише свої об'єкти, чи весь ринок?
+          <span class="faq-q-icon">+</span>
+        </button>
+        <div class="faq-a"><p>Підбираємо варіанти з усього доступного ринку, а не лише з власної бази, щоб запропонувати дійсно найкращі для вас умови.</p></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== БЛОК 10 · ФІНАЛЬНИЙ ЗАКЛИК + ФОРМА ===== -->
+<section class="final-cta" id="contacts">
+  <div class="container">
+    <div class="block-kicker">
+      <span class="block-num" style="border-color:rgba(217,184,118,0.5);">БЛОК 10</span>
+      <span class="eyebrow" style="color:#a3acc0;">Фінальний заклик</span>
+    </div>
+
+    <div class="final-grid">
+      <div>
+        <h2 class="section-title">Готові знайти свою квартиру?</h2>
+        <p class="section-sub">Залиште заявку — менеджер зв'яжеться з вами, уточнить запит і запропонує перші варіанти.</p>
+
+        <div class="final-trust">
+          <div class="final-trust-item">✓ Безкоштовна консультація</div>
+          <div class="final-trust-item">✓ Відповідь протягом 24 годин</div>
+          <div class="final-trust-item">✓ Без зобов'язань</div>
+        </div>
+      </div>
+
+      <div class="final-form">
+        <div class="final-form-row">
+          <div class="ff-field">
+            <label>Ім'я</label>
+            <input type="text" placeholder="Як до вас звертатись">
+          </div>
+          <div class="ff-field">
+            <label>Телефон</label>
+            <input type="tel" placeholder="+38 (0__) ___-__-__">
+          </div>
+        </div>
+        <div class="final-form-row">
+          <div class="ff-field">
+            <label>Тип запиту</label>
+            <select>
+              <option>Купити квартиру</option>
+              <option>Орендувати квартиру</option>
+              <option>Продати квартиру</option>
+              <option>Здати квартиру</option>
+            </select>
+          </div>
+          <div class="ff-field">
+            <label>Бюджет / вартість об'єкта</label>
+            <input type="text" placeholder="Наприклад, 50 000 $">
+          </div>
+        </div>
+        <div class="ff-field" style="margin-bottom:18px;">
+          <label>Коментар</label>
+          <textarea placeholder="Район, кількість кімнат, терміни — будь-які деталі"></textarea>
+        </div>
+        <button class="btn btn-gold btn-block">Отримати консультацію</button>
+        <p class="ff-note">Менеджер зв'яжеться з вами, уточнить запит і запропонує перші варіанти. Натискаючи кнопку, ви погоджуєтесь на обробку персональних даних.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ФУТЕР ===== -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <div class="footer-logo">КЛЮЧ<span>.</span>СІТІ</div>
+        <p>Агентство нерухомості повного циклу: купівля, продаж, оренда та здача квартир.</p>
+        <div class="footer-social">
+          <a href="#">IG</a>
+          <a href="#">FB</a>
+          <a href="#">TG</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h5>Контакти</h5>
+        <a href="tel:+380672401530">+38 (067) 240-15-30</a>
+        <a href="mailto:info@kluch-city.ua">info@kluch-city.ua</a>
+        <p>м. Київ, вул. Хрещатик, 22, офіс 14</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Графік роботи</h5>
+        <p>Пн–Нд: 9:00–20:00</p>
+        <p>Консультації онлайн — цілодобово</p>
+      </div>
+
+      <div class="footer-col">
+        <h5>Навігація</h5>
+        <a href="#catalog">Каталог квартир</a>
+        <a href="#selection">Підбір квартири</a>
+        <a href="#owners">Власникам</a>
+        <a href="#contacts">Залишити заявку</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2026 КЛЮЧ.СІТІ. Усі права захищено.</span>
+      <span>Прототип сайту — для погодження структури з клієнтом. Назва, тексти й об'єкти — умовні.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Перемикання вкладок Купити / Орендувати в міні-формі hero
+  document.querySelectorAll('.mf-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      document.querySelectorAll('.mf-tab').forEach(function(t){ t.classList.remove('active'); });
+      tab.classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
